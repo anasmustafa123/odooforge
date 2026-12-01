@@ -4,11 +4,11 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const INTEREST_OPTIONS = [
-  "ERP / Odoo",
+  "ERP System",
   "Custom Business System",
   "Company Website",
   "Integrations & Automation",
-  "Web / Mobile Application",
+  "Mobile / Web Application",
   "Something Else",
 ] as const;
 

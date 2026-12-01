@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { HeroBackground } from "@/components/hero-background";
 import { RequestDemoDialog } from "@/components/request-demo-dialog";
 import { ProjectDiscoveryForm } from "@/components/project-discovery-form";
 import {
@@ -10,8 +9,12 @@ import {
   Code,
   FileCode2,
   Globe,
+  BarChart3,
+  Bell,
   Layers,
   Linkedin,
+  MapPin,
+  Users,
   LifeBuoy,
   PencilRuler,
   Plug,
@@ -19,6 +22,8 @@ import {
   Search,
   Smartphone,
   Workflow,
+  Fingerprint,
+  Tablet,
 } from "lucide-react";
 
 const LOGOS = [
@@ -61,6 +66,12 @@ function Nav({
         </div>
         <div className="flex items-center gap-2 sm:gap-3">
           <a
+            href="#mobile"
+            className="hidden lg:inline-flex text-sm font-medium px-3 py-2.5 text-muted-foreground hover:text-white transition-colors"
+          >
+            Mobile Apps
+          </a>
+          <a
             href="http://54.145.72.107"
             target="_blank"
             rel="noopener noreferrer"
@@ -93,71 +104,184 @@ function Hero({
   onDemoOpen: () => void;
   scrollToContact: () => void;
 }) {
+  const points = [
+    "ERP systems built around how your business runs",
+    "Mobile apps connected to your business systems",
+    "Integrations & automation that remove manual work",
+  ];
   return (
-    <section className="relative pt-36 pb-24 md:pt-48 md:pb-36 overflow-hidden flex flex-col items-center text-center px-6">
+    <section className="relative pt-32 pb-20 md:pt-44 md:pb-28 overflow-hidden px-6">
       <div className="absolute inset-0 z-0 bg-grid opacity-20" />
-      <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.16)_0%,transparent_55%)]" />
+      <div className="absolute -left-40 -top-32 w-[34rem] h-[34rem] rounded-full bg-primary/20 blur-[120px] animate-drift" />
+      <div className="absolute -right-48 top-1/3 w-[30rem] h-[30rem] rounded-full bg-primary/10 blur-[140px] animate-drift-slow" />
       <div className="absolute inset-0 z-0 bg-gradient-to-b from-transparent to-background" />
-      <HeroBackground />
 
-      <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-8"
-        >
-          <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-          Business Systems &amp; Software Engineering
-        </motion.div>
+      <div className="relative z-10 container mx-auto max-w-7xl grid lg:grid-cols-2 gap-16 lg:gap-12 items-center">
+        <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-8"
+          >
+            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+            ERP · Mobile Apps · Custom Software
+          </motion.div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-          className="text-5xl md:text-7xl font-display font-bold text-white leading-[1.05] mb-6"
-        >
-          Business Systems,
-          <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-primary to-gray-400">
-            Engineered.
-          </span>
-        </motion.h1>
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+            className="text-4xl sm:text-5xl md:text-6xl font-display font-bold text-white leading-[1.08] mb-6"
+          >
+            ERP Systems &amp; Mobile Apps,{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-primary to-gray-400">
+              Built Around How You Work.
+            </span>
+          </motion.h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-          className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-10 leading-relaxed"
-        >
-          We design, build, and integrate software that helps companies operate
-          better — from ERP and business automation to custom platforms,
-          websites, integrations, and internal systems.
-        </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+            className="text-lg md:text-xl text-muted-foreground max-w-xl mb-10 leading-relaxed"
+          >
+            From the back office to your team&apos;s phones — we design, build,
+            and connect the software your company runs on.
+          </motion.p>
 
-        <div className="flex flex-col sm:flex-row items-center gap-4">
-          <motion.button
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-            onClick={onDemoOpen}
-            className="group px-8 py-4 bg-primary text-white font-medium rounded-md hover:bg-primary/90 transition-all flex items-center gap-3 shadow-[0_0_40px_rgba(99,102,241,0.35)] hover:shadow-[0_0_60px_rgba(99,102,241,0.5)]"
+            className="flex flex-col sm:flex-row items-center gap-4 mb-10"
           >
-            Request a Demo
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </motion.button>
-          <motion.button
+            <button
+              onClick={onDemoOpen}
+              className="group px-8 py-4 bg-primary text-white font-medium rounded-md hover:bg-primary/90 transition-all flex items-center gap-3 shadow-[0_0_40px_rgba(99,102,241,0.35)] hover:shadow-[0_0_60px_rgba(99,102,241,0.5)]"
+            >
+              Request a Demo
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </button>
+            <button
+              onClick={scrollToContact}
+              className="px-8 py-4 rounded-md border border-border/60 text-muted-foreground hover:text-white hover:border-white/40 transition-colors font-medium"
+            >
+              Tell Us What You Need
+            </button>
+          </motion.div>
+
+          <motion.ul
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
-            onClick={scrollToContact}
-            className="px-8 py-4 rounded-md border border-border/60 text-muted-foreground hover:text-white hover:border-white/40 transition-colors font-medium"
+            className="space-y-3 text-left"
           >
-            Tell Us What You Need
-          </motion.button>
+            {points.map((p) => (
+              <li key={p} className="flex items-center gap-3 text-sm md:text-base text-foreground/90">
+                <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0" />
+                {p}
+              </li>
+            ))}
+          </motion.ul>
         </div>
+
+        <HeroVisual />
       </div>
     </section>
+  );
+}
+
+function HeroVisual() {
+  const bars = [40, 65, 50, 80, 60, 90, 72];
+  return (
+    <motion.div
+      aria-hidden
+      initial={{ opacity: 0, y: 40 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      className="relative mx-auto w-full max-w-[34rem] h-[24rem] sm:h-[28rem] select-none"
+    >
+      {/* ERP dashboard */}
+      <div className="absolute left-0 top-6 w-[85%] h-[80%] rounded-xl border border-border/70 bg-card/90 backdrop-blur-sm shadow-[0_20px_60px_rgba(0,0,0,0.45)] overflow-hidden">
+        <div className="h-9 flex items-center gap-2 px-4 border-b border-border/60">
+          <span className="w-2 h-2 rounded-full bg-primary/70 animate-pulse-soft" />
+          <span className="w-2 h-2 rounded-full bg-primary/30" />
+          <span className="w-2 h-2 rounded-full bg-muted" />
+          <span className="ml-2 text-[10px] text-muted-foreground tracking-wide">ERP · Operations Overview</span>
+        </div>
+        <div className="flex h-[calc(100%-2.25rem)]">
+          <div className="w-11 border-r border-border/50 flex flex-col items-center gap-4 pt-4">
+            <Boxes className="w-4 h-4 text-primary" />
+            <BarChart3 className="w-4 h-4 text-muted-foreground/60" />
+            <Users className="w-4 h-4 text-muted-foreground/60" />
+            <Workflow className="w-4 h-4 text-muted-foreground/60" />
+          </div>
+          <div className="flex-1 p-4 space-y-4">
+            <div className="grid grid-cols-3 gap-3">
+              {[
+                ["Orders", "1,284"],
+                ["Stock", "98%"],
+                ["On site", "42"],
+              ].map(([k, v]) => (
+                <div key={k} className="rounded-md border border-border/60 bg-background/60 p-2.5">
+                  <p className="text-[9px] uppercase tracking-wider text-muted-foreground">{k}</p>
+                  <p className="text-sm font-display font-semibold text-white">{v}</p>
+                </div>
+              ))}
+            </div>
+            <div className="rounded-md border border-border/60 bg-background/60 p-3 h-28 sm:h-36 flex items-end gap-2">
+              {bars.map((h, i) => (
+                <div
+                  key={i}
+                  className="flex-1 rounded-sm bg-gradient-to-t from-primary/40 to-primary"
+                  style={{ height: `${h}%` }}
+                />
+              ))}
+            </div>
+            <div className="space-y-2">
+              <div className="h-2 w-3/4 rounded-full bg-muted" />
+              <div className="h-2 w-1/2 rounded-full bg-muted/70" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Phone */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute right-0 bottom-0 w-[11rem] sm:w-[12.5rem] h-[21rem] sm:h-[24rem] rounded-[2rem] border-[6px] border-neutral-800 bg-background shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_40px_rgba(99,102,241,0.25)] overflow-hidden"
+      >
+        <div className="absolute top-2 left-1/2 -translate-x-1/2 w-16 h-4 rounded-full bg-neutral-800" />
+        <div className="pt-9 px-4 flex flex-col h-full">
+          <p className="text-[10px] text-muted-foreground">Good morning,</p>
+          <p className="text-sm font-display font-semibold text-white mb-4">Field Team</p>
+
+          <div className="rounded-xl border border-border/60 bg-card p-3 mb-3">
+            <div className="flex items-center gap-2 mb-2">
+              <MapPin className="w-3.5 h-3.5 text-primary" />
+              <span className="text-[10px] text-white">Approved location</span>
+            </div>
+            <div className="h-16 rounded-md bg-grid bg-primary/5 relative overflow-hidden">
+              <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-primary/20 animate-ping" />
+              <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-primary" />
+            </div>
+          </div>
+
+          <div className="rounded-xl bg-primary text-white flex items-center justify-center gap-2 py-3 mb-3 shadow-[0_0_20px_rgba(99,102,241,0.5)]">
+            <Fingerprint className="w-4 h-4" />
+            <span className="text-xs font-medium">Check In</span>
+          </div>
+
+          <div className="rounded-xl border border-border/60 bg-card p-2.5 flex items-center gap-2">
+            <Bell className="w-3.5 h-3.5 text-primary flex-shrink-0" />
+            <span className="text-[10px] text-muted-foreground leading-tight">Synced with ERP · just now</span>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
   );
 }
 
@@ -203,6 +327,84 @@ function TrustedBy() {
   );
 }
 
+function MobileApps() {
+  const builds = [
+    {
+      icon: <MapPin className="w-5 h-5 text-primary" />,
+      title: "Attendance & field teams",
+      text: "GPS check-in from approved locations, field visits, and tasks — straight from the phone.",
+    },
+    {
+      icon: <Users className="w-5 h-5 text-primary" />,
+      title: "Employee self-service",
+      text: "Leave requests, approvals, payslips, and requests your staff can handle on the go.",
+    },
+    {
+      icon: <Tablet className="w-5 h-5 text-primary" />,
+      title: "Sales, inventory & operations",
+      text: "Orders, stock checks, and warehouse requests that update your ERP in real time.",
+    },
+    {
+      icon: <Smartphone className="w-5 h-5 text-primary" />,
+      title: "Customer-facing apps",
+      text: "Branded apps and portals that let your customers order, track, and stay in touch.",
+    },
+  ];
+  return (
+    <section id="mobile" className="py-24 md:py-32 px-6 relative overflow-hidden">
+      <div className="absolute -right-32 top-10 w-[28rem] h-[28rem] rounded-full bg-primary/10 blur-[120px]" />
+      <div className="container mx-auto max-w-7xl relative grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+        <div>
+          <p className="text-sm uppercase tracking-widest text-primary font-medium mb-3">
+            Mobile Applications
+          </p>
+          <h2 className="text-3xl md:text-5xl font-display font-bold text-white mb-6 leading-tight">
+            Your business,
+            <br />
+            in your team&apos;s pocket.
+          </h2>
+          <p className="text-lg text-muted-foreground leading-relaxed mb-8">
+            We build iOS and Android apps that plug directly into your ERP and
+            business systems — so the people on the floor, on the road, and at
+            the customer&apos;s door work with the same live data as the office.
+          </p>
+          <div className="rounded-xl border border-primary/30 bg-primary/5 p-6">
+            <p className="text-xs uppercase tracking-widest text-primary font-medium mb-2">
+              Recent project
+            </p>
+            <h3 className="font-display font-semibold text-white text-lg mb-2">
+              Mobile attendance with GPS geolocation
+            </h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Employees check in and out from their phones, only from approved
+              locations — integrated with the client&apos;s existing system, so
+              attendance flows straight into HR and payroll.
+            </p>
+          </div>
+        </div>
+        <div className="grid sm:grid-cols-2 gap-4">
+          {builds.map((b, i) => (
+            <motion.div
+              key={b.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.5, delay: 0.1 * (i + 1) }}
+              className="p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-colors"
+            >
+              <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center mb-4">
+                {b.icon}
+              </div>
+              <h3 className="font-display font-semibold text-white mb-2">{b.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{b.text}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Capabilities() {
   return (
     <section id="capabilities" className="py-24 md:py-32 px-6 container mx-auto max-w-7xl">
@@ -214,8 +416,8 @@ function Capabilities() {
           What We Build
         </h2>
         <p className="text-lg text-muted-foreground max-w-2xl">
-          We turn business processes into software. From established ERP
-          platforms to completely custom systems, we build around how your
+          We turn business processes into software. From ERP platforms and
+          mobile apps to completely custom systems, we build around how your
           company actually operates.
         </p>
       </div>
@@ -224,7 +426,7 @@ function Capabilities() {
         <ServiceCard
           icon={<Boxes className="w-6 h-6 text-primary" />}
           title="Business Systems &amp; ERP"
-          description="Implement, customize, and extend Odoo and other business platforms to match real operational workflows."
+          description="Implement, customize, and extend ERP platforms to match real operational workflows."
           delay={0.1}
         />
         <ServiceCard
@@ -241,14 +443,14 @@ function Capabilities() {
         />
         <ServiceCard
           icon={<Globe className="w-6 h-6 text-primary" />}
-          title="Websites &amp; Digital Platforms"
-          description="Build modern, high-performance websites and customer-facing digital experiences for companies."
+          title="Websites &amp; Web Platforms"
+          description="Modern, high-performance websites, portals, and web applications for your company and your customers."
           delay={0.4}
         />
         <ServiceCard
           icon={<Smartphone className="w-6 h-6 text-primary" />}
-          title="Web &amp; Mobile Applications"
-          description="Create applications for employees, customers, operations, and specialized business workflows."
+          title="Mobile Applications"
+          description="iOS and Android apps for employees, field teams, and customers — connected live to your ERP and business systems."
           delay={0.5}
         />
         <ServiceCard
@@ -274,15 +476,15 @@ function Positioning() {
               Platform-Agnostic Engineering
             </p>
             <h2 className="text-3xl md:text-5xl font-display font-bold text-white mb-6 leading-tight">
-              Odoo when it fits.
+              ERP when it fits.
               <br />
               Custom when it doesn't.
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-              Odoo is one of the tools we use to build business systems — not the
-              answer to every problem. If Odoo is the right solution, we
-              implement and engineer it into your operations. If it isn't, we
-              build something better suited to the business.
+              An off-the-shelf ERP is one of the tools we use to build business
+              systems — not the answer to every problem. If it&apos;s the right
+              solution, we implement and engineer it into your operations. If it
+              isn&apos;t, we build something better suited to the business.
             </p>
             <ul className="space-y-3">
               <li className="flex items-start gap-3 text-sm">
@@ -304,7 +506,7 @@ function Positioning() {
               icon={<Boxes className="w-5 h-5 text-primary" />}
               title="ERP platforms, engineered properly"
             >
-              From Odoo implementation and customization to enterprise-level
+              From ERP implementation and customization to enterprise-level
               business workflows — configured around how your teams actually work.
             </PositioningCard>
             <PositioningCard
@@ -318,8 +520,8 @@ function Positioning() {
               icon={<Plug className="w-5 h-5 text-primary" />}
               title="Everything connected, always"
             >
-              REST APIs, webhooks, and middleware close the gaps between the
-              systems you run on and the work your teams do.
+              REST APIs, webhooks, middleware, and mobile apps close the gaps
+              between the systems you run on and the work your teams do.
             </PositioningCard>
           </div>
         </div>
@@ -362,7 +564,7 @@ function HowWeWork() {
           num="03"
           icon={<Code className="w-5 h-5 text-primary" />}
           title="Build"
-          description="We engineer the software in focused, testable increments — no black boxes."
+          description="We engineer the software — web and mobile — in focused, testable increments. No black boxes."
           delay={0.3}
         />
         <ProcessStep
@@ -619,6 +821,7 @@ function Home() {
       />
       <Hero onDemoOpen={() => setDemoOpen(true)} scrollToContact={scrollToContact} />
       <TrustedBy />
+      <MobileApps />
       <Capabilities />
       <Positioning />
       <HowWeWork />

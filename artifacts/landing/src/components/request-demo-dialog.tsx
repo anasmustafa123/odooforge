@@ -28,13 +28,13 @@ type ExploreOption = {
 
 const EXPLORE_OPTIONS: ExploreOption[] = [
   {
-    label: "ERP / Odoo",
+    label: "ERP System",
     icon: <Boxes className="w-5 h-5 text-primary" />,
     bullets: [
-      "Odoo implementation",
-      "Odoo customization",
+      "ERP implementation",
+      "ERP customization",
       "Enterprise-level business workflows",
-      "Custom Odoo modules",
+      "Custom ERP modules",
     ],
   },
   {
@@ -69,13 +69,13 @@ const EXPLORE_OPTIONS: ExploreOption[] = [
     ],
   },
   {
-    label: "Web / Mobile Application",
+    label: "Mobile / Web Application",
     icon: <Smartphone className="w-5 h-5 text-primary" />,
     bullets: [
+      "iOS & Android business apps",
+      "Employee & field-team apps",
+      "Customer apps & portals",
       "Custom web applications",
-      "Employee applications",
-      "Customer portals",
-      "Mobile business applications",
     ],
   },
   {
