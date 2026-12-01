@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { RequestDemoDialog } from "@/components/request-demo-dialog";
 import { ProjectDiscoveryForm } from "@/components/project-discovery-form";
+import { SiteNav, SiteFooter } from "@/components/site-layout";
 import {
   ArrowRight,
   Boxes,
@@ -12,7 +13,6 @@ import {
   BarChart3,
   Bell,
   Layers,
-  Linkedin,
   MapPin,
   Users,
   LifeBuoy,
@@ -32,70 +32,6 @@ const LOGOS = [
   { src: "/logos/orient.png", alt: "Orient for Transformation", scale: "scale-250" },
   { src: "/logos/egypt-reference.png", alt: "Egypt Reference", scale: "scale-100" },
 ];
-
-function Nav({
-  isScrolled,
-  onDemoOpen,
-  scrollToContact,
-}: {
-  isScrolled: boolean;
-  onDemoOpen: () => void;
-  scrollToContact: () => void;
-}) {
-  return (
-    <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-300 border-b ${
-        isScrolled
-          ? "bg-background/80 backdrop-blur-md border-border/50 py-4"
-          : "bg-transparent border-transparent py-6"
-      }`}
-    >
-      <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center shadow-[0_0_20px_rgba(99,102,241,0.4)]">
-            <Boxes className="w-5 h-5 text-white" />
-          </div>
-          <div className="flex flex-col leading-tight">
-            <span className="font-display font-bold text-lg tracking-tight text-white">
-              P2P Technologies
-            </span>
-            <span className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-              Business Systems Engineering
-            </span>
-          </div>
-        </div>
-        <div className="flex items-center gap-2 sm:gap-3">
-          <a
-            href="#mobile"
-            className="hidden lg:inline-flex text-sm font-medium px-3 py-2.5 text-muted-foreground hover:text-white transition-colors"
-          >
-            Mobile Apps
-          </a>
-          <a
-            href="http://54.145.72.107"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-flex text-sm font-medium px-4 py-2.5 rounded-full border border-border/60 text-muted-foreground hover:text-white hover:border-border transition-colors"
-          >
-            View Demo
-          </a>
-          <button
-            onClick={scrollToContact}
-            className="hidden md:inline-flex text-sm font-medium px-4 py-2.5 rounded-full border border-border/60 text-muted-foreground hover:text-white hover:border-border transition-colors"
-          >
-            Tell Us What You Need
-          </button>
-          <button
-            onClick={onDemoOpen}
-            className="text-sm font-medium px-5 py-2.5 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors flex items-center gap-2"
-          >
-            Request a Demo
-          </button>
-        </div>
-      </div>
-    </nav>
-  );
-}
 
 function Hero({
   onDemoOpen,
@@ -642,41 +578,6 @@ function ContactSection() {
   );
 }
 
-function Footer() {
-  return (
-    <footer className="border-t border-border py-10 px-6 bg-background">
-      <div className="container mx-auto max-w-7xl flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="flex items-center gap-3">
-          <div className="w-7 h-7 rounded-md bg-primary/20 flex items-center justify-center border border-primary/30">
-            <Boxes className="w-4 h-4 text-primary" />
-          </div>
-          <span className="font-display font-semibold tracking-tight text-white">
-            P2P Technologies Inc
-          </span>
-        </div>
-        <p className="text-sm font-medium tracking-wide text-muted-foreground">
-          Business Systems, Engineered.
-        </p>
-        <div className="flex items-center gap-4">
-          <a
-            href="https://www.linkedin.com/company/perfectus-technologies-inc"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="P2P Technologies on LinkedIn"
-            className="text-muted-foreground hover:text-white transition-colors"
-          >
-            <Linkedin className="w-5 h-5" />
-          </a>
-          <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} P2P Technologies Inc. All
-            rights reserved.
-          </p>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
 function ServiceCard({
   icon,
   title,
@@ -798,13 +699,17 @@ function PositioningCard({
 }
 
 function Home() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [demoOpen, setDemoOpen] = useState(false);
 
+  // Arriving from another page via /#contact or /#mobile: scroll to it.
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const t = setTimeout(
+      () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }),
+      100,
+    );
+    return () => clearTimeout(t);
   }, []);
 
   const scrollToContact = () => {
@@ -814,11 +719,7 @@ function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 selection:text-primary-foreground">
       <RequestDemoDialog open={demoOpen} onOpenChange={setDemoOpen} />
-      <Nav
-        isScrolled={isScrolled}
-        onDemoOpen={() => setDemoOpen(true)}
-        scrollToContact={scrollToContact}
-      />
+      <SiteNav onDemoOpen={() => setDemoOpen(true)} />
       <Hero onDemoOpen={() => setDemoOpen(true)} scrollToContact={scrollToContact} />
       <TrustedBy />
       <MobileApps />
@@ -827,7 +728,7 @@ function Home() {
       <HowWeWork />
       <EngineeringEdge />
       <ContactSection />
-      <Footer />
+      <SiteFooter />
     </div>
   );
 }
