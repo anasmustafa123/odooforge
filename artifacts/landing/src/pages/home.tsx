@@ -11,6 +11,7 @@ import {
   FileCode2,
   Globe,
   Layers,
+  Linkedin,
   LifeBuoy,
   PencilRuler,
   Plug,
@@ -51,7 +52,7 @@ function Nav({
           </div>
           <div className="flex flex-col leading-tight">
             <span className="font-display font-bold text-lg tracking-tight text-white">
-              Perfectus Technologies
+              P2P Technologies
             </span>
             <span className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
               Business Systems Engineering
@@ -448,16 +449,27 @@ function Footer() {
             <Boxes className="w-4 h-4 text-primary" />
           </div>
           <span className="font-display font-semibold tracking-tight text-white">
-            Perfectus Technologies Inc
+            P2P Technologies Inc
           </span>
         </div>
         <p className="text-sm font-medium tracking-wide text-muted-foreground">
           Business Systems, Engineered.
         </p>
-        <p className="text-sm text-muted-foreground">
-          &copy; {new Date().getFullYear()} Perfectus Technologies Inc. All
-          rights reserved.
-        </p>
+        <div className="flex items-center gap-4">
+          <a
+            href="https://www.linkedin.com/company/perfectus-technologies-inc"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="P2P Technologies on LinkedIn"
+            className="text-muted-foreground hover:text-white transition-colors"
+          >
+            <Linkedin className="w-5 h-5" />
+          </a>
+          <p className="text-sm text-muted-foreground">
+            &copy; {new Date().getFullYear()} P2P Technologies Inc. All
+            rights reserved.
+          </p>
+        </div>
       </div>
     </footer>
   );
