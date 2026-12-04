@@ -71,6 +71,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
         ],
         bestFor: "Sales teams, distributors and B2B companies",
         icon: "sales",
+        image: "/images/products/crm.jpg",
       },
       {
         name: "Inventory & Warehouse",
@@ -85,6 +86,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
         ],
         bestFor: "Distribution, retail and manufacturing companies",
         icon: "inventory",
+        image: "/images/products/inventory.jpg",
       },
       {
         name: "Purchasing",
@@ -99,6 +101,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
         ],
         bestFor: "Procurement teams and operations managers",
         icon: "purchasing",
+        image: "/images/products/purchase.jpg",
       },
       {
         name: "Accounting & E-Invoicing",
@@ -113,6 +116,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
         ],
         bestFor: "Finance teams and accountants",
         icon: "accounting",
+        image: "/images/products/accounting.jpg",
       },
       {
         name: "HR & Payroll",
@@ -127,6 +131,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
         ],
         bestFor: "HR teams and growing companies",
         icon: "hr",
+        image: "/images/products/hr.jpg",
       },
       {
         name: "Manufacturing",
@@ -141,6 +146,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
         ],
         bestFor: "Factories and production workshops",
         icon: "manufacturing",
+        image: "/images/products/manufacturing.jpg",
       },
     ],
   },
