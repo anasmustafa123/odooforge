@@ -140,17 +140,14 @@ function HeroVisual() {
           <span className="w-2 h-2 rounded-full bg-primary/70 animate-pulse-soft" />
           <span className="w-2 h-2 rounded-full bg-primary/30" />
           <span className="w-2 h-2 rounded-full bg-muted" />
-          <span className="ml-2 text-[10px] text-muted-foreground tracking-wide">Odoo · Dashboards</span>
+          <span className="ml-2 text-[10px] text-muted-foreground tracking-wide">Odoo · Apps</span>
         </div>
-        <div className="h-[calc(100%-2.25rem)] overflow-hidden bg-white">
-          {/* Zoomed past Odoo's sidebar so the KPIs and chart read at hero size */}
-          <img
-            src="/images/hero/odoo-dashboard.png"
-            alt="Odoo dashboard with sales KPIs, leads by month and top countries"
-            className="max-w-none w-[125%] -ml-[18.5%] -mt-[1%]"
-            loading="eager"
-          />
-        </div>
+        <img
+          src="/images/hero/odoo-home-desktop.png"
+          alt="Odoo home screen with Sales, CRM, Accounting, Inventory, Manufacturing and other apps"
+          className="w-full h-[calc(100%-2.25rem)] object-cover object-top"
+          loading="eager"
+        />
       </div>
 
       {/* Phone */}
@@ -158,23 +155,15 @@ function HeroVisual() {
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute right-0 bottom-0 w-[11rem] sm:w-[12.5rem] h-[21rem] sm:h-[24rem] rounded-[2rem] border-[6px] border-neutral-800 bg-background shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_40px_rgba(99,102,241,0.25)] overflow-hidden"
+        className="absolute right-0 bottom-0 w-[11rem] sm:w-[12.5rem] h-[21rem] sm:h-[24rem] rounded-[2rem] border-[6px] border-neutral-800 bg-[#e3e0ee] shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_40px_rgba(99,102,241,0.25)] overflow-hidden"
       >
         <div className="absolute top-2 left-1/2 -translate-x-1/2 w-16 h-4 rounded-full bg-neutral-800" />
-        <div className="h-full pt-9 pb-4 px-2.5 flex flex-col justify-center gap-3 bg-gradient-to-br from-[#e4dbef] via-[#ebe4f2] to-[#f1edf5]">
-          <img
-            src="/images/hero/odoo-attendance-checkin.png"
-            alt="Odoo Attendance: employee enters PIN to check in"
-            className="w-full rounded-lg shadow-md"
-            loading="eager"
-          />
-          <img
-            src="/images/hero/odoo-attendance-checkout.png"
-            alt="Odoo Attendance: check-out confirmation with hours worked today"
-            className="w-full rounded-lg shadow-md"
-            loading="eager"
-          />
-        </div>
+        <img
+          src="/images/hero/odoo-home-mobile.png"
+          alt="Odoo on mobile: app home screen"
+          className="w-full h-[calc(100%-1.75rem)] mt-7 object-cover object-top"
+          loading="eager"
+        />
       </motion.div>
     </motion.div>
   );
