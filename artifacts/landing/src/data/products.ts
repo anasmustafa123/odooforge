@@ -172,34 +172,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
         ],
         bestFor: "Companies with multiple sites or field staff",
         icon: "attendance",
-      },
-      {
-        name: "Field Sales",
-        tagline: "Your sales team's office, on the road.",
-        description:
-          "Sales reps see customers, prices and stock, take orders on the spot and log visits — even with weak signal. Orders land in the system instantly.",
-        features: [
-          "Customer list and visit planning",
-          "Orders with live prices and stock",
-          "Works offline, syncs when online",
-          "Visit reports with location",
-        ],
-        bestFor: "Distribution and FMCG sales teams",
-        icon: "field",
-      },
-      {
-        name: "Employee Self-Service",
-        tagline: "HR in every employee's pocket.",
-        description:
-          "Employees request leave, view payslips, submit expenses and get approvals from their phones — managers approve with one tap.",
-        features: [
-          "Leave and permission requests",
-          "Payslips and balances",
-          "Expense claims with photos",
-          "One-tap manager approvals",
-        ],
-        bestFor: "Companies of any size",
-        icon: "selfservice",
+        image: "/images/products/mobile-attendance.jpg",
       },
       {
         name: "Warehouse & Inventory",
@@ -214,6 +187,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
         ],
         bestFor: "Warehouses and retail stores",
         icon: "warehouse",
+        image: "/images/products/mobile-warehouse.jpg",
       },
       {
         name: "Delivery & Drivers",
@@ -228,20 +202,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
         ],
         bestFor: "Companies with their own delivery fleet",
         icon: "delivery",
-      },
-      {
-        name: "Customer App",
-        tagline: "Your brand, on your customers' phones.",
-        description:
-          "A branded app where customers place orders, track deliveries, view invoices and contact you — connected directly to your system.",
-        features: [
-          "Ordering and re-ordering",
-          "Order and delivery tracking",
-          "Invoices and statements",
-          "Notifications and offers",
-        ],
-        bestFor: "B2B and B2C companies with repeat customers",
-        icon: "customer",
+        image: "/images/products/mobile-delivery.jpg",
       },
     ],
   },
