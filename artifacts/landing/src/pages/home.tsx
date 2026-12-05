@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { RequestDemoDialog } from "@/components/request-demo-dialog";
 import { ProjectDiscoveryForm } from "@/components/project-discovery-form";
 import { SiteNav, SiteFooter } from "@/components/site-layout";
+import { EtaGatewaySection } from "@/components/eta-gateway-section";
 import {
   ArrowRight,
   Boxes,
@@ -672,6 +673,7 @@ function Home() {
       <TrustedBy />
       <MobileApps />
       <Capabilities />
+      <EtaGatewaySection onContact={scrollToContact} />
       <Positioning />
       <HowWeWork />
       <EngineeringEdge />
