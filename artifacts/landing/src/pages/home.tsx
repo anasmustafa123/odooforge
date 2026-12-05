@@ -10,8 +10,6 @@ import {
   Code,
   FileCode2,
   Globe,
-  BarChart3,
-  Bell,
   Layers,
   MapPin,
   Users,
@@ -22,7 +20,6 @@ import {
   Search,
   Smartphone,
   Workflow,
-  Fingerprint,
   Tablet,
 } from "lucide-react";
 
@@ -129,7 +126,6 @@ function Hero({
 }
 
 function HeroVisual() {
-  const bars = [40, 65, 50, 80, 60, 90, 72];
   return (
     <motion.div
       aria-hidden
@@ -144,42 +140,16 @@ function HeroVisual() {
           <span className="w-2 h-2 rounded-full bg-primary/70 animate-pulse-soft" />
           <span className="w-2 h-2 rounded-full bg-primary/30" />
           <span className="w-2 h-2 rounded-full bg-muted" />
-          <span className="ml-2 text-[10px] text-muted-foreground tracking-wide">ERP · Operations Overview</span>
+          <span className="ml-2 text-[10px] text-muted-foreground tracking-wide">Odoo · Dashboards</span>
         </div>
-        <div className="flex h-[calc(100%-2.25rem)]">
-          <div className="w-11 border-r border-border/50 flex flex-col items-center gap-4 pt-4">
-            <Boxes className="w-4 h-4 text-primary" />
-            <BarChart3 className="w-4 h-4 text-muted-foreground/60" />
-            <Users className="w-4 h-4 text-muted-foreground/60" />
-            <Workflow className="w-4 h-4 text-muted-foreground/60" />
-          </div>
-          <div className="flex-1 p-4 space-y-4">
-            <div className="grid grid-cols-3 gap-3">
-              {[
-                ["Orders", "1,284"],
-                ["Stock", "98%"],
-                ["On site", "42"],
-              ].map(([k, v]) => (
-                <div key={k} className="rounded-md border border-border/60 bg-background/60 p-2.5">
-                  <p className="text-[9px] uppercase tracking-wider text-muted-foreground">{k}</p>
-                  <p className="text-sm font-display font-semibold text-white">{v}</p>
-                </div>
-              ))}
-            </div>
-            <div className="rounded-md border border-border/60 bg-background/60 p-3 h-28 sm:h-36 flex items-end gap-2">
-              {bars.map((h, i) => (
-                <div
-                  key={i}
-                  className="flex-1 rounded-sm bg-gradient-to-t from-primary/40 to-primary"
-                  style={{ height: `${h}%` }}
-                />
-              ))}
-            </div>
-            <div className="space-y-2">
-              <div className="h-2 w-3/4 rounded-full bg-muted" />
-              <div className="h-2 w-1/2 rounded-full bg-muted/70" />
-            </div>
-          </div>
+        <div className="h-[calc(100%-2.25rem)] overflow-hidden bg-white">
+          {/* Zoomed past Odoo's sidebar so the KPIs and chart read at hero size */}
+          <img
+            src="/images/hero/odoo-dashboard.png"
+            alt="Odoo dashboard with sales KPIs, leads by month and top countries"
+            className="max-w-none w-[125%] -ml-[18.5%] -mt-[1%]"
+            loading="eager"
+          />
         </div>
       </div>
 
@@ -191,30 +161,19 @@ function HeroVisual() {
         className="absolute right-0 bottom-0 w-[11rem] sm:w-[12.5rem] h-[21rem] sm:h-[24rem] rounded-[2rem] border-[6px] border-neutral-800 bg-background shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_40px_rgba(99,102,241,0.25)] overflow-hidden"
       >
         <div className="absolute top-2 left-1/2 -translate-x-1/2 w-16 h-4 rounded-full bg-neutral-800" />
-        <div className="pt-9 px-4 flex flex-col h-full">
-          <p className="text-[10px] text-muted-foreground">Good morning,</p>
-          <p className="text-sm font-display font-semibold text-white mb-4">Field Team</p>
-
-          <div className="rounded-xl border border-border/60 bg-card p-3 mb-3">
-            <div className="flex items-center gap-2 mb-2">
-              <MapPin className="w-3.5 h-3.5 text-primary" />
-              <span className="text-[10px] text-white">Approved location</span>
-            </div>
-            <div className="h-16 rounded-md bg-grid bg-primary/5 relative overflow-hidden">
-              <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-primary/20 animate-ping" />
-              <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-primary" />
-            </div>
-          </div>
-
-          <div className="rounded-xl bg-primary text-white flex items-center justify-center gap-2 py-3 mb-3 shadow-[0_0_20px_rgba(99,102,241,0.5)]">
-            <Fingerprint className="w-4 h-4" />
-            <span className="text-xs font-medium">Check In</span>
-          </div>
-
-          <div className="rounded-xl border border-border/60 bg-card p-2.5 flex items-center gap-2">
-            <Bell className="w-3.5 h-3.5 text-primary flex-shrink-0" />
-            <span className="text-[10px] text-muted-foreground leading-tight">Synced with ERP · just now</span>
-          </div>
+        <div className="h-full pt-9 pb-4 px-2.5 flex flex-col justify-center gap-3 bg-gradient-to-br from-[#e4dbef] via-[#ebe4f2] to-[#f1edf5]">
+          <img
+            src="/images/hero/odoo-attendance-checkin.png"
+            alt="Odoo Attendance: employee enters PIN to check in"
+            className="w-full rounded-lg shadow-md"
+            loading="eager"
+          />
+          <img
+            src="/images/hero/odoo-attendance-checkout.png"
+            alt="Odoo Attendance: check-out confirmation with hours worked today"
+            className="w-full rounded-lg shadow-md"
+            loading="eager"
+          />
         </div>
       </motion.div>
     </motion.div>
