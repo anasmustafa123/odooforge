@@ -24,10 +24,12 @@ import {
 /* Data                                                                */
 /* ------------------------------------------------------------------ */
 
+const GROUP = { name: "ATEB Group", logo: "/logos/ateb-group.png" };
+
+// The group's companies, all working from the same head office.
 const COMPANIES = [
   { name: "ATEB Ltd", logo: "/logos/ateb-ltd.png", scale: "scale-[2.4]" },
   { name: "Orient", logo: "/logos/orient.png", scale: "scale-[2.4]" },
-  { name: "ATEB", logo: "/logos/ateb-group.png", scale: "scale-100" },
   { name: "Egypt Reefer", logo: "/logos/egypt-reference.png", scale: "scale-[1.3]" },
 ];
 
@@ -50,7 +52,7 @@ const STATS = [
   { value: "0", label: "USB tokens on desks" },
   { value: "0", label: "invoices signed by hand" },
   { value: "LAN", label: "only, no outside access" },
-  { value: "1", label: "server for every company" },
+  { value: "1", label: "server for the whole group" },
 ];
 
 const invoiceNo = (round: number, company: number) =>
@@ -289,13 +291,26 @@ function GatewayDiagram() {
   return (
     <div ref={ref} className="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-0">
       {/* Office network: accountants + gateway */}
-      <div className="relative flex-1 rounded-3xl border border-dashed border-primary/30 bg-primary/[0.02] p-4 pt-10 sm:p-6 sm:pt-11">
-        <span className="absolute top-3 left-4 sm:left-6 flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-primary font-medium">
-          <Lock className="w-3 h-3" /> Your office network (LAN)
-        </span>
+      <div className="relative flex-1 rounded-3xl border border-dashed border-primary/30 bg-primary/[0.02] p-4 pt-20 sm:p-6 sm:pt-16">
+        <div className="absolute top-3 inset-x-4 sm:inset-x-6 flex flex-wrap items-center justify-between gap-2">
+          <span className="flex items-center gap-2.5">
+            <span className="h-7 w-16 rounded-md bg-white px-1.5 flex items-center justify-center">
+              <img src={GROUP.logo} alt={GROUP.name} className="h-full w-full object-contain" />
+            </span>
+            <span className="text-[11px] uppercase tracking-widest text-white font-medium">
+              {GROUP.name} · Head office
+            </span>
+          </span>
+          <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-primary font-medium">
+            <Lock className="w-3 h-3" /> Office network (LAN)
+          </span>
+        </div>
 
         <div className="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-0">
-          <div className="flex-1 space-y-3 min-w-0">
+          <div className="flex-1 min-w-0 rounded-2xl border border-border bg-background/40 p-3 lg:mr-0 space-y-3">
+            <p className="flex items-center gap-1.5 px-1 text-[11px] text-muted-foreground">
+              <Building2 className="w-3.5 h-3.5" /> {COMPANIES.length} companies · 1 office
+            </p>
             {COMPANIES.map((_, i) => (
               <AccountantRow
                 key={i}
@@ -318,7 +333,7 @@ function GatewayDiagram() {
               </div>
               <div>
                 <p className="text-sm font-display font-semibold text-white">ETA Gateway API</p>
-                <p className="text-[11px] text-muted-foreground">Central server, in your office</p>
+                <p className="text-[11px] text-muted-foreground">One server for the whole group</p>
               </div>
             </div>
             <div className="space-y-0.5">
@@ -332,7 +347,10 @@ function GatewayDiagram() {
                 />
               ))}
             </div>
-            <div className="mt-3 pt-3 border-t border-border grid grid-cols-4 gap-1.5">
+            <p className="mt-3 pt-3 border-t border-border text-[11px] text-muted-foreground mb-2">
+              {COMPANIES.length} company tokens · 1 server
+            </p>
+            <div className="grid grid-cols-3 gap-1.5">
               {COMPANIES.map((c, i) => {
                 const lit = i === company && phase >= 4;
                 return (
@@ -456,10 +474,11 @@ export function EtaGatewaySection({ onContact }: { onContact: () => void }) {
             We sign it.
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Every accountant, in every company of the group, posts invoices in
-            Odoo, SAP or Dynamics as usual. One gateway in your office checks
-            who&apos;s sending, signs with that company&apos;s token and submits
-            to ETA. No USB on anyone&apos;s desk.
+            Every company in the group works from the same head office, so one
+            gateway on the office network serves them all. Accountants post
+            invoices in Odoo, SAP or Dynamics as usual; the gateway checks
+            who&apos;s sending, signs with that company&apos;s own token and
+            submits to ETA. No USB on anyone&apos;s desk.
           </p>
         </motion.div>
 
