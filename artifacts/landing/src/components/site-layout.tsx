@@ -143,6 +143,7 @@ export function SiteNav({ onDemoOpen }: { onDemoOpen: () => void }) {
         </Link>
         <div className="flex items-center gap-1 sm:gap-3">
           <ProductsMenu />
+          {/* View Demo button hidden for now
           <a
             href="http://54.145.72.107"
             target="_blank"
@@ -151,6 +152,7 @@ export function SiteNav({ onDemoOpen }: { onDemoOpen: () => void }) {
           >
             View Demo
           </a>
+          */}
           <button
             onClick={() => goTo("contact")}
             className="hidden lg:inline-flex text-sm font-medium px-4 py-2.5 rounded-full border border-border/60 text-muted-foreground hover:text-white hover:border-border transition-colors"
