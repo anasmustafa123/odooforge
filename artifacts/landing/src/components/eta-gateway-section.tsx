@@ -11,7 +11,9 @@ import {
   Clock,
   FileCheck2,
   Globe,
+  KeyRound,
   Lock,
+  Send,
   Server,
   ShieldCheck,
   Usb,
@@ -29,141 +31,181 @@ const TARGET = 1;
 const INVOICE = "INV-2026-0142";
 
 const STEPS = [
-  { label: "The old way", hint: "Tokens passed desk to desk" },
-  { label: "Send", hint: "One call over your LAN" },
-  { label: "Route & sign", hint: "Right token, automatically" },
+  { label: "The old way", hint: "USB on desk, signed by hand" },
+  { label: "Post in Odoo", hint: "Invoice leaves Odoo by itself" },
+  { label: "Route & sign", hint: "Right token, no USB in hand" },
   { label: "Submitted", hint: "Accepted by ETA" },
 ];
 const STEP_MS = 5500;
+
+/** Steps through `delays` (ms from mount) and returns how many have passed. */
+function usePhase(delays: number[]) {
+  const [phase, setPhase] = useState(0);
+  useEffect(() => {
+    const timers = delays.map((d, i) => setTimeout(() => setPhase(i + 1), d));
+    return () => timers.forEach(clearTimeout);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return phase;
+}
 
 /* ------------------------------------------------------------------ */
 /* Scenes                                                              */
 /* ------------------------------------------------------------------ */
 
 function SceneOldWay() {
-  const queue = [
-    { text: `${COMPANIES[0].name} invoice`, state: "Signing — token in use", active: true },
-    { text: `${COMPANIES[1].name} invoice`, state: "Waiting for token", active: false },
-    { text: `${COMPANIES[2].name} invoice`, state: "Waiting for token", active: false },
-  ];
-  return (
-    <div className="h-full flex flex-col items-center justify-center gap-8 px-4 sm:px-8">
-      <div className="relative w-full max-w-md pt-14">
-        <motion.div
-          className="absolute top-0 flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-2.5 py-1.5"
-          style={{ x: "-50%" }}
-          initial={{ left: "16.67%" }}
-          animate={{ left: ["16.67%", "50%", "83.33%", "50%", "16.67%"] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <Usb className="w-4 h-4 text-amber-400" />
-          <span className="text-[10px] font-mono text-amber-300">TOKEN</span>
-        </motion.div>
-        <div className="grid grid-cols-3">
-          {[1, 2, 3].map((n) => (
-            <div key={n} className="flex flex-col items-center gap-2">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-background border border-border flex items-center justify-center">
-                <User className="w-5 h-5 sm:w-6 sm:h-6 text-muted-foreground" />
-              </div>
-              <span className="text-[11px] sm:text-xs text-muted-foreground">
-                Accountant {n}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
+  const invoices = ["INV-2026-0139", "INV-2026-0140", "INV-2026-0141", "INV-2026-0142"];
+  // Index of the invoice currently being signed by hand.
+  const current = usePhase([1200, 2400, 3600, 4800]);
 
-      <div className="w-full max-w-md space-y-2">
-        {queue.map((q, i) => (
+  return (
+    <div className="h-full flex flex-col items-center justify-center gap-5 px-4 sm:px-8">
+      <div className="w-full max-w-md rounded-lg border border-border bg-background overflow-hidden">
+        <div className="flex items-center gap-3 border-b border-border px-4 py-3">
+          <div className="w-9 h-9 rounded-md bg-card border border-border flex items-center justify-center">
+            <User className="w-4 h-4 text-muted-foreground" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-xs sm:text-sm text-white">Accountant&apos;s desk</p>
+            <p className="text-[11px] text-muted-foreground">Signing invoices one by one</p>
+          </div>
           <motion.div
-            key={q.text}
-            initial={{ opacity: 0, x: -12 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 + i * 0.15 }}
-            className="flex items-center justify-between gap-3 rounded-md border border-border bg-background/60 px-3 py-2"
+            animate={{ opacity: [1, 0.5, 1] }}
+            transition={{ duration: 1.4, repeat: Infinity }}
+            className="flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-2 py-1"
           >
-            <span className="text-xs sm:text-sm text-white truncate">{q.text}</span>
-            <span
-              className={`flex items-center gap-1.5 text-[11px] sm:text-xs whitespace-nowrap ${
-                q.active ? "text-amber-300" : "text-muted-foreground"
+            <Usb className="w-3.5 h-3.5 text-amber-400" />
+            <span className="text-[10px] font-mono text-amber-300">PLUGGED IN</span>
+          </motion.div>
+        </div>
+        {invoices.map((inv, i) => {
+          const done = i < current;
+          const active = i === current;
+          return (
+            <div
+              key={inv}
+              className={`flex items-center justify-between gap-3 px-4 py-2.5 border-b border-border last:border-b-0 transition-colors ${
+                active ? "bg-amber-500/5" : ""
               }`}
             >
-              {q.active ? (
-                <Usb className="w-3.5 h-3.5" />
-              ) : (
-                <motion.span
-                  animate={{ opacity: [1, 0.35, 1] }}
-                  transition={{ duration: 1.6, repeat: Infinity }}
-                >
-                  <Clock className="w-3.5 h-3.5" />
-                </motion.span>
-              )}
-              {q.state}
-            </span>
-          </motion.div>
+              <span className="text-xs sm:text-sm font-mono text-white">{inv}</span>
+              <span
+                className={`flex items-center gap-1.5 text-[11px] sm:text-xs whitespace-nowrap ${
+                  done ? "text-muted-foreground" : active ? "text-amber-300" : "text-muted-foreground/60"
+                }`}
+              >
+                {done ? (
+                  <>
+                    <Check className="w-3.5 h-3.5" /> Signed by hand
+                  </>
+                ) : active ? (
+                  <>
+                    <KeyRound className="w-3.5 h-3.5" /> Enter PIN, sign…
+                  </>
+                ) : (
+                  <>
+                    <Clock className="w-3.5 h-3.5" /> Waiting
+                  </>
+                )}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="flex flex-wrap justify-center gap-2 text-[11px] sm:text-xs">
+        {[
+          "USB must be on your desk",
+          "Every invoice signed manually",
+          "More companies, more USBs to pass around",
+        ].map((t, i) => (
+          <motion.span
+            key={t}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 + i * 0.2 }}
+            className="rounded-full border border-border bg-background/60 px-3 py-1 text-muted-foreground"
+          >
+            {t}
+          </motion.span>
         ))}
       </div>
     </div>
   );
 }
 
-function SceneSend() {
-  const lines: React.ReactNode[] = [
-    <>
-      <span className="text-emerald-400">POST</span>{" "}
-      <span className="text-white">http://gateway.local/sign</span>
-    </>,
-    <>
-      <span className="text-muted-foreground">Authorization:</span>{" "}
-      <span className="text-white">Bearer ••••••••</span>
-    </>,
-    <span className="text-muted-foreground">{"{"}</span>,
-    <>
-      {"  "}
-      <span className="text-sky-300">"tax_id"</span>
-      <span className="text-muted-foreground">: </span>
-      <span className="rounded bg-primary/20 px-1 text-primary">
-        "{COMPANIES[TARGET].taxId}"
-      </span>
-      <span className="text-muted-foreground">,</span>
-    </>,
-    <>
-      {"  "}
-      <span className="text-sky-300">"document"</span>
-      <span className="text-muted-foreground">: {"{ "}</span>
-      <span className="text-sky-300">"internalID"</span>
-      <span className="text-muted-foreground">: </span>
-      <span className="text-amber-200">"{INVOICE}"</span>
-      <span className="text-muted-foreground">, … {"}"}</span>
-    </>,
-    <span className="text-muted-foreground">{"}"}</span>,
+function SceneOdoo() {
+  // 1: invoice posted, 2: handed to the gateway
+  const phase = usePhase([900, 1900]);
+  const fields = [
+    ["Customer", "Al Amal Pharmacy"],
+    ["Company", COMPANIES[TARGET].name],
+    ["Total", "EGP 48,750.00"],
   ];
 
   return (
     <div className="h-full flex flex-col justify-center gap-5 px-4 sm:px-8">
       <div className="grid md:grid-cols-[1fr_auto_auto] items-center gap-4 md:gap-5">
-        <div className="rounded-lg border border-border bg-background p-4 font-mono text-[11px] sm:text-xs leading-relaxed overflow-hidden">
-          {lines.map((l, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15 + i * 0.22 }}
-              className="whitespace-pre"
-            >
-              {l}
-            </motion.div>
-          ))}
+        <div className="rounded-lg border border-border bg-background overflow-hidden">
+          <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2.5">
+            <span className="flex items-center gap-2 text-[11px] sm:text-xs text-muted-foreground">
+              <span className="rounded bg-[#714B67] px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                Odoo
+              </span>
+              Accounting › Invoices
+            </span>
+            <div className="flex text-[10px] sm:text-[11px]">
+              <span
+                className={`rounded-l-full border border-border px-2 py-0.5 ${
+                  phase === 0 ? "bg-primary/15 text-white" : "text-muted-foreground"
+                }`}
+              >
+                Draft
+              </span>
+              <span
+                className={`rounded-r-full border border-l-0 border-border px-2 py-0.5 transition-colors ${
+                  phase >= 1 ? "bg-primary/15 text-white" : "text-muted-foreground"
+                }`}
+              >
+                Posted
+              </span>
+            </div>
+          </div>
+          <div className="px-4 py-3 space-y-2">
+            <p className="font-display font-semibold text-white">{INVOICE}</p>
+            {fields.map(([k, v]) => (
+              <div key={k} className="flex justify-between gap-4 text-xs sm:text-sm">
+                <span className="text-muted-foreground">{k}</span>
+                <span className="text-white">{v}</span>
+              </div>
+            ))}
+          </div>
+          <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-2.5 text-[11px] sm:text-xs">
+            <span className="text-muted-foreground">ETA e-invoice</span>
+            {phase < 2 ? (
+              <span className="text-muted-foreground/60">Not sent</span>
+            ) : (
+              <motion.span
+                initial={{ opacity: 0, x: 6 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="flex items-center gap-1.5 text-primary"
+              >
+                <Send className="w-3.5 h-3.5" /> Sent to gateway automatically
+              </motion.span>
+            )}
+          </div>
         </div>
 
         <div className="hidden md:flex flex-col items-center gap-2 w-28">
           <div className="relative h-px w-full bg-border">
-            <motion.div
-              className="absolute -top-1 h-2 w-2 rounded-full bg-primary shadow-[0_0_10px_hsl(var(--primary))]"
-              initial={{ left: "0%" }}
-              animate={{ left: ["0%", "100%"] }}
-              transition={{ delay: 1.6, duration: 1, repeat: Infinity, repeatDelay: 0.4 }}
-            />
+            {phase >= 2 && (
+              <motion.div
+                className="absolute -top-1 h-2 w-2 rounded-full bg-primary shadow-[0_0_10px_hsl(var(--primary))]"
+                initial={{ left: "0%" }}
+                animate={{ left: ["0%", "100%"] }}
+                transition={{ duration: 1, repeat: Infinity, repeatDelay: 0.4 }}
+              />
+            )}
           </div>
           <span className="text-[10px] uppercase tracking-widest text-primary">
             Local network
@@ -173,7 +215,7 @@ function SceneSend() {
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.4 }}
+          transition={{ delay: 0.3 }}
           className="flex md:flex-col items-center gap-3 rounded-lg border border-primary/40 bg-primary/5 p-4 md:w-40"
         >
           <div className="w-11 h-11 rounded-lg bg-primary/15 border border-primary/30 flex items-center justify-center flex-shrink-0">
@@ -181,16 +223,15 @@ function SceneSend() {
           </div>
           <div className="md:text-center">
             <p className="text-sm font-display font-semibold text-white">ETA Gateway</p>
-            <p className="text-[11px] font-mono text-muted-foreground">192.168.1.20</p>
+            <p className="text-[11px] text-muted-foreground">In your office</p>
           </div>
-          <motion.span
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 2 }}
-            className="ml-auto md:ml-0 flex items-center gap-1 text-[11px] text-emerald-400"
+          <span
+            className={`ml-auto md:ml-0 flex items-center gap-1 text-[11px] transition-opacity ${
+              phase >= 2 ? "text-emerald-400 opacity-100" : "opacity-0"
+            }`}
           >
             <Lock className="w-3 h-3" /> Authenticated
-          </motion.span>
+          </span>
         </motion.div>
       </div>
 
@@ -230,11 +271,11 @@ function SceneSign() {
         animate={{ opacity: 1, y: 0 }}
         className="self-start flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1.5 text-[11px] sm:text-xs"
       >
-        <span className="text-muted-foreground">Incoming</span>
-        <span className="font-mono text-primary whitespace-nowrap">tax_id {COMPANIES[TARGET].taxId}</span>
+        <span className="text-muted-foreground">From Odoo</span>
+        <span className="font-mono text-primary whitespace-nowrap">{INVOICE}</span>
         <ArrowRight className="w-3.5 h-3.5 text-muted-foreground" />
         <span className={phase >= 1 ? "text-white" : "text-muted-foreground"}>
-          {phase >= 1 ? COMPANIES[TARGET].name : "matching…"}
+          {phase >= 1 ? `${COMPANIES[TARGET].name} token` : "finding token…"}
         </span>
       </motion.div>
 
@@ -299,7 +340,7 @@ function SceneSign() {
         })}
       </div>
       <p className="text-[11px] sm:text-xs text-muted-foreground">
-        The tokens never leave the server. No one needs to know which USB is which.
+        One company or many: the tokens stay in the server, never on anyone&apos;s desk.
       </p>
     </div>
   );
@@ -307,6 +348,7 @@ function SceneSign() {
 
 function SceneSubmitted() {
   const rows = [
+    ["Source", "Odoo"],
     ["Document", INVOICE],
     ["Issuer", COMPANIES[TARGET].name],
     ["Tax ID", COMPANIES[TARGET].taxId],
@@ -330,7 +372,7 @@ function SceneSubmitted() {
           </motion.div>
           <div>
             <p className="font-display font-semibold text-white">Submitted to ETA</p>
-            <p className="text-xs text-muted-foreground">Signed and delivered automatically</p>
+            <p className="text-xs text-muted-foreground">Signed and sent without anyone touching it</p>
           </div>
         </div>
         <div className="space-y-2.5">
@@ -364,14 +406,14 @@ function SceneSubmitted() {
           transition={{ delay: 1.4 }}
           className="mt-5 text-center text-xs text-muted-foreground"
         >
-          No USB touched. Nobody waited.
+          No USB in hand. No invoice signed by hand.
         </motion.p>
       </motion.div>
     </div>
   );
 }
 
-const SCENES = [SceneOldWay, SceneSend, SceneSign, SceneSubmitted];
+const SCENES = [SceneOldWay, SceneOdoo, SceneSign, SceneSubmitted];
 
 /* ------------------------------------------------------------------ */
 /* Animated mockup                                                     */
@@ -515,18 +557,19 @@ export function EtaGatewaySection({ onContact }: { onContact: () => void }) {
       <div className="container mx-auto max-w-6xl relative">
         <div className="max-w-3xl mx-auto text-center mb-14">
           <p className="text-sm uppercase tracking-widest text-primary font-medium mb-3">
-            Built by us · ETA E-Invoicing Gateway
+            Built by us · Odoo to ETA Signing Gateway
           </p>
           <h2 className="text-3xl md:text-5xl font-display font-bold text-white mb-6 leading-tight">
-            Many companies. Many tokens.
+            Post the invoice in Odoo.
             <br />
-            One gateway.
+            The gateway signs it.
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Running a group of companies means one ETA signing USB token per
-            company, and accountants passing them around to sign invoices. Our
-            gateway keeps every token in one server on your local network. Send
-            the invoice with the company&apos;s tax ID, and it handles the rest.
+            No more signing every invoice yourself, and no more keeping the ETA
+            USB token on your desk. Our gateway holds the token on a server in
+            your office, and invoices go from Odoo to ETA signed, automatically.
+            Useful for a single company, and even more for a group where every
+            company has its own token.
           </p>
         </div>
 
@@ -542,9 +585,9 @@ export function EtaGatewaySection({ onContact }: { onContact: () => void }) {
 
         <div className="grid md:grid-cols-3 gap-6 mt-16">
           <FeatureCard
-            eyebrow="Centralized"
-            title="Every token, one server"
-            text="All your companies' USB tokens stay plugged into the gateway. Nobody has to track who has which token."
+            eyebrow="No USB in hand"
+            title="One company or a whole group"
+            text="Your ETA tokens stay plugged into the gateway, not on someone's desk. One token or one per company, nobody has to pass them around."
             delay={0.1}
             visual={
               <div className="flex gap-2">
@@ -581,21 +624,32 @@ export function EtaGatewaySection({ onContact }: { onContact: () => void }) {
             }
           />
           <FeatureCard
-            eyebrow="Simple"
-            title="One call from any system"
-            text="Your ERP or accounting system sends one request with the company's tax ID. The gateway picks the right token and signs."
+            eyebrow="Straight from Odoo"
+            title="No signing by hand"
+            text="Post the invoice in Odoo as usual. It goes to the gateway, gets signed with the right company's token, and is submitted to ETA."
             delay={0.3}
             visual={
-              <code className="text-[11px] font-mono leading-relaxed">
-                <span className="text-emerald-400">POST</span>{" "}
-                <span className="text-white">/sign</span>
-                <br />
-                <span className="text-muted-foreground">{"{ "}</span>
-                <span className="text-sky-300">tax_id</span>
-                <span className="text-muted-foreground">, </span>
-                <span className="text-sky-300">document</span>
-                <span className="text-muted-foreground">{" }"}</span>
-              </code>
+              <div className="flex items-center gap-2 text-[11px]">
+                <span className="rounded bg-[#714B67] px-1.5 py-0.5 font-semibold text-white">
+                  Odoo
+                </span>
+                <motion.span
+                  animate={{ x: [0, 4, 0] }}
+                  transition={{ duration: 1.4, repeat: Infinity }}
+                >
+                  <ArrowRight className="w-3.5 h-3.5 text-muted-foreground" />
+                </motion.span>
+                <span className="flex items-center gap-1 text-primary">
+                  <Server className="w-3.5 h-3.5" /> Gateway
+                </span>
+                <motion.span
+                  animate={{ x: [0, 4, 0] }}
+                  transition={{ duration: 1.4, repeat: Infinity, delay: 0.3 }}
+                >
+                  <ArrowRight className="w-3.5 h-3.5 text-muted-foreground" />
+                </motion.span>
+                <span className="text-emerald-300">ETA ✓</span>
+              </div>
             }
           />
         </div>
